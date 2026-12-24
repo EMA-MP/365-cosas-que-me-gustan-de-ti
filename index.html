@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>365 cosas que me gustan de ti</title>
+<meta name="claude:search" content="Un frasco navideño interactivo lleno de papelitos enrollados sobre una mesa de madera, con nieve y luces. Al tocarlo, una mano con guante saca un papelito con una frase. Título: 365 cosas que me gustan de ti.">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--noche:#10233f;--pino:#14463a;--rojo:#c3263a;--oro:#ffd27a;--papel:#fff6e0;--tinta:#4a1f24}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;height:100dvh;overflow:hidden}
+body{background:linear-gradient(var(--noche) 30%,var(--pino)) var(--pino);color:var(--papel);font-family:Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;touch-action:manipulation}
+#nieve{position:fixed;inset:0;pointer-events:none}
+.luces{display:flex;justify-content:space-around;width:100%;border-top:2px solid #0a1a12;flex:none}
+.luces i{width:11px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:luz 2s infinite alternate}
+.luces i:nth-child(even){margin-top:9px;animation-delay:1s}
+@keyframes luz{to{opacity:.35}}
+h1{font:400 clamp(2.1rem,8.5vmin,3.9rem)/1.05 Chewy,"Fredoka",cursive;letter-spacing:.02em;text-wrap:balance;text-align:center;padding:28px 16px 0;text-shadow:0 0 18px #ffd27a88;position:relative}
+main{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;position:relative}
+.pista{color:var(--oro);font:600 1.25rem Fredoka,sans-serif;text-align:center;margin-left:90px;animation:salta 1.2s infinite alternate}
+.pista svg{display:block;margin:0 auto 0 0;width:56px;height:52px}
+@keyframes salta{to{transform:translateY(8px)}}
+.pino{position:absolute;bottom:-6px;height:min(58vh,480px,88%);left:max(-40px,calc(50% - 360px));pointer-events:none}
+.pino circle{animation:luz 1.6s infinite alternate}
+.pino circle:nth-of-type(even){animation-delay:.8s}
+.pista{position:relative;z-index:1}
+.zona{position:relative;height:min(46vh,390px);aspect-ratio:200/260;z-index:2;margin-bottom:-12px}
+#frasco{width:100%;height:100%;border:0;background:none;cursor:pointer;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 22px rgba(255,210,150,.28))}
+#frasco:focus-visible{outline:3px dashed var(--oro);border-radius:30px}
+#frasco svg,#mano{display:block;width:100%;height:100%;overflow:visible}
+#tapa{transition:transform .4s;transform-box:fill-box;transform-origin:center}
+.abierto #tapa{transform:translate(170px,-40px) rotate(28deg)}
+#mano{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+.mesa{width:100%;height:14vh;flex:none;background:repeating-linear-gradient(90deg,transparent 0 118px,#0003 118px 121px),linear-gradient(#b0713f 0 16px,#6e3f22 16px 24px,#8a5230 24px);box-shadow:0 -6px 20px #0005}
+.velo{position:fixed;inset:0;background:#061022cc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.velo[hidden]{display:none}
+#num{font:400 1.5rem Chewy,Fredoka,cursive;color:var(--rojo)}
+.papel{background:var(--papel);color:var(--tinta);width:min(92vw,560px);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 22px 18px;border-radius:6px;border-top:12px solid var(--rojo);border-bottom:12px solid var(--rojo);box-shadow:0 20px 50px #0008;animation:abre .6s ease-out}
+@keyframes abre{from{transform:scaleY(.05) scaleX(.5) rotate(-8deg)}}
+#frase{width:100%;min-height:150px;overflow-y:auto;display:flex;text-align:center;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+#frase span{margin:auto;width:100%;white-space:pre-line}
+.papel button{font:600 1.15rem Fredoka,sans-serif;min-height:46px;background:var(--rojo);color:#fff;border:0;border-radius:30px;padding:8px 26px;cursor:pointer;flex:none}
+#carga{position:fixed;inset:0;background:var(--noche);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:1.3rem;transition:opacity .7s,visibility .7s}
+#carga svg{width:140px;animation:late .8s infinite alternate}
+@keyframes late{to{transform:scale(1.1)}}
+#relleno{animation:llena 2.6s ease-in-out forwards}
+@keyframes llena{from{transform:translateY(100px)}to{transform:translateY(0)}}
+#carga.fin{opacity:0;visibility:hidden}
+.mascota{position:absolute;right:max(6px,calc(50% - 340px));bottom:-4px;width:min(30vw,180px);aspect-ratio:1;z-index:1;pointer-events:none;display:grid;place-items:end center}
+.mascota img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #0006)}
+.mascota.vacia{border:3px dashed #ffd27a99;border-radius:22px;background:#ffffff0d;color:var(--oro);font:600 .95rem/1.2 Fredoka,sans-serif;text-align:center;place-items:center;align-content:center;margin-bottom:6px}
+@media(max-width:600px){
+ .pino{height:min(40vh,340px,78%);left:-78px;opacity:.95}
+ .zona{height:min(42vh,390px)}
+ .pista{margin-left:70px;font-size:1.1rem}
+ .luces i{width:9px;height:13px}
+ .papel{padding:18px 16px 14px;gap:12px}
+}
+@media(max-height:560px){h1{font-size:1.7rem;padding-top:12px}.pista{display:none}.zona{height:min(54vh,390px)}}
+@media(prefers-reduced-motion:reduce){.pista,.luces i,#carga svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="carga" role="status">
+  <svg viewBox="0 0 100 92">
+    <clipPath id="cor"><path d="M50 88C20 66 4 48 4 29 4 14 15 4 28 4c10 0 18 6 22 14C54 10 62 4 72 4c13 0 24 10 24 25 0 19-16 37-46 59z"/></clipPath>
+    <g clip-path="url(#cor)"><rect width="100" height="92" fill="#ffffff22"/><rect id="relleno" width="100" height="92" fill="#e0344c"/></g>
+  </svg>
+  <p>Cargando…</p>
+</div>
+<canvas id="nieve"></canvas>
+<div class="luces" id="luces"></div>
+<h1>365 cosas que me gustan de ti</h1>
+<main>
+  <svg class="pino" viewBox="0 0 200 300" aria-hidden="true">
+    <rect x="86" y="260" width="28" height="40" fill="#5a331c"/>
+    <path d="M100 30L150 110H128L170 185H142L192 268H8L58 185H30L72 110H50Z" fill="#1f6b4a" stroke="#2f8a62" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M70 105Q100 125 135 108M55 178Q100 205 150 180M32 250Q100 285 170 248" fill="none" stroke="#ffd27a" stroke-width="3"/>
+    <g><circle cx="95" cy="80" r="7" fill="#ff5d6c"/><circle cx="115" cy="140" r="8" fill="#7cc4ff"/><circle cx="70" cy="160" r="8" fill="#ffd27a"/><circle cx="130" cy="222" r="9" fill="#ff5d6c"/><circle cx="65" cy="232" r="9" fill="#7cc4ff"/><circle cx="100" cy="190" r="7" fill="#fff6e0"/></g>
+    <path d="M100 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" fill="#ffd27a"/>
+  </svg>
+  <div class="mascota vacia" id="mascota"><img id="gif" alt="" hidden><span>Aquí va<br>tu GIF</span></div>
+  <p class="pista">¡Toca el frasco!
+    <svg viewBox="0 0 56 52" fill="none" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M50 4C48 28 34 40 10 44M22 34L9 44l15 6"/></svg>
+  </p>
+  <div class="zona" id="zona">
+    <button id="frasco" aria-label="Sacar un papelito del frasco">
+      <svg viewBox="0 0 200 260">
+        <defs>
+          <clipPath id="jarClip"><path d="M100 100H300V120C300 140 320 146 320 176V352Q320 400 272 400H128Q80 400 80 352V176C80 146 100 140 100 120Z"/></clipPath>
+          <linearGradient id="cork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a66b"/><stop offset="1" stop-color="#a9743e"/></linearGradient>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".25" stop-color="#fff" stop-opacity=".03"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
+          <radialGradient id="warm" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#ffd08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="252" rx="88" ry="8" fill="#0005"/>
+        <g transform="translate(-39.2 -28.8) scale(.696)">
+          <path d="M100 100H300V120C300 140 320 146 320 176V352Q320 400 272 400H128Q80 400 80 352V176C80 146 100 140 100 120Z" fill="rgba(255,235,245,.07)"/>
+          <g clip-path="url(#jarClip)"><g id="rollos"></g><rect x="70" y="150" width="260" height="260" fill="url(#warm)"/></g>
+          <path d="M100 100H300V120C300 140 320 146 320 176V352Q320 400 272 400H128Q80 400 80 352V176C80 146 100 140 100 120Z" fill="url(#gl)" stroke="#ffe3ec" stroke-opacity=".6" stroke-width="3"/>
+          <path d="M94 190v150" stroke="#fff" stroke-opacity=".5" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M308 200v90" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M108 128q10 14 -6 36" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <rect x="94" y="88" width="212" height="16" rx="8" fill="rgba(255,255,255,.18)" stroke="#ffe3ec" stroke-opacity=".6" stroke-width="2"/>
+          <g id="tapa">
+            <rect x="106" y="52" width="188" height="44" rx="8" fill="url(#cork)"/>
+            <g fill="#7a4a22" opacity=".45"><circle cx="130" cy="68" r="2"/><circle cx="168" cy="84" r="1.8"/><circle cx="210" cy="64" r="2.2"/><circle cx="250" cy="80" r="1.8"/><circle cx="276" cy="66" r="2"/><circle cx="190" cy="78" r="1.5"/></g>
+            <rect x="106" y="52" width="188" height="7" rx="4" fill="#fff" opacity=".22"/>
+          </g>
+          <g fill="none" stroke="#e9cf9f" stroke-width="2.6" stroke-linecap="round"><path d="M98 106Q200 116 302 106"/><path d="M98 111Q200 121 302 111"/><path d="M98 116Q200 126 302 116"/></g>
+          <path d="M250 118Q268 128 266 146" fill="none" stroke="#e9cf9f" stroke-width="2"/>
+          <g transform="translate(268 168) rotate(10)"><rect x="-17" y="-22" width="34" height="46" rx="4" fill="#f8ebd2" stroke="#00000022"/><circle cx="0" cy="-15" r="2.2" fill="#8a5a35"/><path d="M0 14C-10 6-13 0-13-5c0-4 3-6 6-6 3 0 5 2 7 4 2-2 4-4 7-4 3 0 6 2 6 6 0 5-3 11-13 19z" fill="#ff7a96"/></g>
+        </g>
+      </svg>
+    </button>
+    <svg id="mano" viewBox="0 0 200 260" aria-hidden="true">
+      <rect x="78" y="-420" width="44" height="400" fill="#c3263a"/>
+      <rect x="70" y="-34" width="60" height="26" rx="12" fill="#fff"/>
+      <path d="M76-10H124V30Q124 62 100 62Q76 62 76 34Z" fill="#c3263a"/>
+      <path d="M80 8Q54 16 62 36Q72 46 84 30Z" fill="#a81d30"/>
+      <rect id="sacado" x="84" y="50" width="32" height="24" rx="3" fill="#fff6e0" opacity="0"/>
+    </svg>
+  </div>
+</main>
+<div class="mesa"></div>
+<div class="velo" id="velo" hidden>
+  <div class="papel" role="dialog" aria-modal="true" aria-labelledby="num">
+    <p id="num"></p>
+    <div id="frase"><span></span></div>
+    <button id="cerrar">Guardar papelito</button>
+  </div>
+</div>
+<script>
+// 🖼️ TU GIF: pega aquí la imagen como data URI ("data:image/gif;base64,...") o pásamela y la incrusto.
+const GIF_SRC = "chiki.gif";
+if(GIF_SRC){const im=document.getElementById('gif'),mc=document.getElementById('mascota');im.src=GIF_SRC;im.hidden=false;mc.classList.remove('vacia');mc.querySelector('span').remove()}
+
+// ✏️ CAMBIA AQUÍ TUS FRASES: una por línea, entre comillas y separadas por comas.
+// Ejemplo: const misFrases = ["Tu sonrisa", "La forma en que me miras"];
+const misFrases = ["Que me ames", "Que seas tan sincera conmigo", "Tu ternura", "Tu paciencia conmigo", "Tu bondad con los demás", "Tu lealtad", "Tu sensibilidad", "Tu valentía", "Tu humildad", "Tu generosidad", "Tu optimismo", "Tu dulzura al hablar", "Que me escuchas de verdad", "Que eres auténtica", "Tu inocencia en ciertos momentos", "Tu madurez cuando hace falta", "Tu espontaneidad", "Tu calma en los momentos difíciles", "Tu fuerza interior", "Tu empatía", "Tu curiosidad", "Tu creatividad", "Tu responsabilidad", "Que no te rindes", "Que sabes perdonar", "Que sabes pedir perdón", "Tu carácter fuerte cuando es necesario", "Que eres vulnerable conmigo", "Que te alegras con las cosas pequeñas", "Tu entusiasmo por tus sueños", "Tu amabilidad con desconocidos", "Tu respeto hacia mí", "Tu gratitud", "Que eres un poquito terca (y adorable)", "Tu lado nerd", "Tu lado infantil", "Tu elegancia natural", "Tu risa contagiosa", "Tu sentido del humor", "Que eres tan tú, sin fingir", "Tu disciplina", "Tu ambición sana", "Tu manera de ver lo bueno en las personas", "Que aprendes de tus errores", "Que eres detallista", "Cuando coincidimos", "Que eres constante", "Tu corazón enorme", "Cuando pensamos diferente", "Que eres diferente a todas las personas que conozco", "Tus manos", "Tus ojos", "Tu sonrisa", "Tus brazos", "Tus labios", "Tu pecho", "Tu cabello", "Tu piel", "Tus pestañas", "Tus mejillas", "Tu risa", "Tu voz", "Tus pasos", "Tu mirada", "Los latidos de tu corazón", "Tus hombros", "Tu respiración", "Tus dedos", "Tus abrazos", "Tu frente", "Que contigo me siento en casa, aunque estemos lejos", "Que me haces sentir seguro", "Que me haces sentir escuchado", "Que me haces sentir valorado", "Que me haces reír hasta que me duele", "Que me haces sentir especial", "Que me haces querer ser mejor persona", "Que me das paz", "Que me haces sentir comprendido", "Que me amas sin condiciones", "Que me aceptas como soy", "Que me animas a cumplir mis metas", "Que crees en mí incluso cuando yo no", "Que me haces sentir acompañado", "Que me haces sentir tranquilo", "Que contigo no necesito fingir nada", "Que me haces sentir importante", "Que me haces sentir mariposas en el estómago", "Que me haces sentir que todo estará bien", "Que me haces sentir afortunado", "Que me haces sentir en el lugar correcto", "Que extrañarte me recuerda lo mucho que te quiero", "Que me haces sentir libre", "Que me haces sentir cuidado", "Que me haces sentir orgulloso", "Que me haces sentir vivo", "Que me inspiras", "Que el tiempo vuela a tu lado", "Que me haces olvidar los problemas", "Que me devuelves la esperanza", "Que me haces sentir suficiente", "Que me haces sentir que merezco cosas bonitas", "Que me haces sentir en confianza", "Que me quitas el miedo", "Que me motivas a levantarme", "Que me haces sonreír sin razón", "Que me haces sentir parte de algo", "Que me haces sentir que valió la pena esperar", "Que contigo puedo ser vulnerable", "Que contigo puedo ser un niño otra vez", "Que me quieres incluso en mis días malos", "Que me haces sentir que no estoy solo", "Que me haces sentir que alguien piensa en mí", "Que me haces sentir elegido", "Que me das equilibrio", "Que me das ganas de esforzarme", "Que me das ganas de hacer planes", "Que me haces creer en el amor", "Que me haces sentir cerca aunque estemos lejos", "Que me haces sentir que lo nuestro es real", "Que me das calma cuando estoy ansioso", "Que me entiendes sin que explique de más", "Que me haces sentir que importa lo que digo", "Que nunca me hagas sentir que tengo que cambiar para gustarte.", "Que me haces sentir amado de verdad", "Que me haces sentir que tengo con quién contar", "Que me haces sentir que el futuro es bonito", "Que me haces sentir esperado", "Que me haces sentir una mejor versión de mí", "Que me haces sentir que esto vale la pena", "Cuando me dices buenos días", "Cuando me dices buenas noches", "Que me preguntes cómo estuvo mi día", "Que te acuerdes de lo que te cuento", "Que me escribas sin motivo", "Que me mandes fotos que te recuerdan a nosotros", "Que me recuerdes descansar", "Que me cuides a la distancia", "Tus audios", "La canción que me dedicaste", "Que me cuentes tus cosas aunque parezcan pequeñas", "Que me mandes fotos de tu día", "Que me hables de tus planes", "Tus logros", "Que me esperes sin quejarte", "Que confíes en mí a pesar de todo", "Que nunca me hagas dudar de ti", "Que sigas eligiéndome aunque estemos lejos casi siempre", "Que cuentes los días para vernos", "Que me digas 'te extraño'", "Que me digas 'te amo' con naturalidad", "Que me digas amor", "Que me escuches aunque te cuente lo mismo dos veces", "Que me des tu tiempo", "Que me recuerdes de lo que soy capaz cuando me bloqueo", "Que me animes antes de algo importante", "Que me consueles sin juzgarme", "Que me des tus opiniones sobre mis tareas o proyectos", "Que te duermas tarde por hablar conmigo", "Que me animes cuando sabes que tuve un mal día", "Que adivines lo que estoy pensando con una sola mirada", "Que hagamos de la distancia que nos separa casi siempre más llevadera", "Que hagamos planes para cuando nos veamos", "Que me cuentes qué soñaste", "Que compartamos los pequeños detalles del día", "Que me mandes notas de voz cuando no quieres escribir", "Tus stickers favoritos", "Jugar roblox juntos", "Acompañarnos mientras estudiamos o hacemos tares", "Que me despiertes con un mensaje", "Que me sorprendas con un mensaje inesperado", "Las cartas que me has hecho", "Las fotos de tu cara", "Que me hables de tus amigos y de tu familia", "Que me tengas paciencia", "Que nunca me dejes con la duda, o casi nunca", "Que me avises cuando llegas bien a casa", "Que me defiendas", "Que me des tu opinión sincera", "Que me hables con cariño incluso cuando no te encuentras muy bien", "Que no dejes que la distancia nos mate", "Que me dediques tiempo aunque estés cansada", "Que hayas aprendido el ritmo en que hago ciertas cosas", "Que me cuentes cuando algo te molesta, sin guardártelo", "Cuando dices que piensas en mi", "Que seas la misma de cerca o de lejos", "Que siempre estés a un mensaje de distancia", "Las veces que nos hemos visto en el parque que está por tu escuela", "Cuando caminamos sin rumbo", "Cuando fuimos a comer a Vips", "Cuando fuimos a la plaza", "Cuando te regalé el primer peluche", "Cuando me alimentaste como a un bebé", "Estar juntos en esa mesa, aunque no hablaramos mucho", "Compartir nuestra comida", "Elegir qué pedir y probar del plato del otro", "Sentarnos en esas gradas del parque", "Platicar al aire libre", "El primer día en que nos vimos", "Nuestro primer abrazo", "Nuestro primer beso", "Nuestro primer 'Te amo'", "Nuestro primer 'te quiero'", "El día que nos hablamos por primera vez", "Los silencios cómodos", "Las bromas que nos hacemos", "Cuando me besaste en el cachete cuando ya te ibas a ir", "Las canciones que me recuerdan a ti", "Los lugares que ya son 'nuestros'", "Las costumbres que estamos creando", "Las veces que nos reímos sin parar", "Los abrazos largos al vernos", "Los abrazos de despedida que duran de más", "Tus besos", "Tomar tu mano mientras caminamos", "Los cielos que vemos juntos", "Las pláticas largas hasta que se nos acaba el tiempo", "Las conversaciones profundas", "Que nos contemos todo", "Las aventuras nuevas", "Descubrir lugares juntos", "Cuando nos reimos de nosotros mismos", "Cuando nos perdonamos", "Las veces que nos hemos extrañado", "Nuestros reencuentros", "Que cada vez que nos vemos se sienta corta", "Que cuando nos vemos se me olvida el mundo", "Que cada encuentro sea especial aunque sea sencillo", "Que no necesitemos nada extravagante para ser felices", "Guardar recuerdos de cada salida", "Que me mires con cariño cuando crees que no me doy cuenta", "Sentarnos solo a estar juntos", "Que nos riamos de las mismas cosas", "Que nos cuidemos en la calle", "Que cuando estamos juntos seas solo mía un rato", "Dejar el celular y estar presentes", "Darnos tiempo para escucharnos", "Construir recuerdos que llevaremos siempre", "Cómo te ríes de tus propios chistes", "Cómo te enojas de forma graciosa", "Cuando me golpeas", "Tu forma de dormir", "Cuando me muerdes", "Tu manera de organizar todo", "Cómo te ríes cuando estás nerviosa", "Que convirtamos lo cotidiano en algo memorable", "Cómo te emocionas", "Cómo aprendemos de nuestras diferencias", "Tu miedo tierno a las aves", "Tu gusto por Dexter", "Tu gusto por Cuco", "Cómo cuentas las historias", "Las marcas que me dejas de tus mordidas", "Las marcas que me dejas de tus golpes", "Cómo te pones cuando tienes sueño", "Cómo te quejas del frío o del calor", "Cómo te distraes fácilmente", "Tu memoria selectiva", "Cuando llegas tarde (no me molesta para nada)", "El brillo en tus ojos cuando hablas de algo que te apasiona", "Que le pongas stickers a tus fotos", "Tus artistas favoritos", "Cómo te pones celosa", "Que tu ausencia se note, demasiado", "Tus rutinas", "Tus supersticiones", "Tu forma de despedirte", "Tu manera de saludar", "La cara que pones cuando intentas no reirte ", "Tus tropiezos lindos", "Cómo te emocionas con las mascotas", "Cómo te sabes todas las canciones", "Cómo te pones cuando algo te gusta", "Cómo luchas por no quedarte dormida", "Cómo dices mi nombre", "Cómo te quedas pensando antes de responder", "Tus historias de cuando eras niña", "Tus opiniones intensas sobre cosas sin importancia", "Que me respetas en los desacuerdos", "Cómo te comunicas conmigo", "Que resuelves los problemas conmigo", "Que me das mi espacio", "Que me das tu compañía cuando la necesito", "Que confías en mí", "Como hablas de tu familia", "Cómo tratas a tus amigos", "Que me recuerdas que me amas", "Que te esfuerzas", "Que me dices las cosas con cariño", "Que admites tus errores", "Que me apoyas en mis malos días", "Que celebras mis buenos días", "Que cuidas mi corazón", "Que eres transparente conmigo", "Que me haces parte de tu vida", "Que me incluyes en tus días", "Que respetas mis tiempos", "Que respetas mis decisiones", "Que me animas a ser independiente", "Que no me comparas con nadie", "Que cuidas mi privacidad", "Cómo eres con los niños", "Cómo eres con los viejitos", "Cómo eres con los animales", "Cómo tratas a los demás", "Que defiendes lo que crees", "La paz que me da saber que podemos hablar de cualquier cosa.", "Que agradeces lo que hago", "Que me haces sentir parte de tu familia", "Que me cuentas tus sueños", "Que seas directa conmigo pero siempre con tacto.", "Que cumples tu palabra", "Cómo eres con tu familia", "Cómo me cuidas con tus palabras", "Que me das mi lugar aunque tengas mil cosas por hacer", "Que eres mi mejor amiga", "Que eres mi única amiga", "Que eres mi compañera de vida", "Que eres mi lugar seguro", "Que eres mi persona favorita", "Que eres mi mayor apoyo", "Que eres mi motivación", "Que eres mi inspiración", "Que eres mi hogar", "Que eres mi paz", "Que eres mi alegría", "Que eres mi mejor casualidad", "Que eres mi mejor decisión", "Que eres mi sueño hecho realidad", "Que eres mi cómplice", "Que eres mi primer pensamiento al despertar", "Que eres mi último pensamiento antes de dormir", "Que eres mi razón para sonreír", "Que eres mi futuro", "Que eres mi presente favorito", "Que eres lo mejor que me ha pasado", "Que eres mi equipo", "Que eres mi calma en la tormenta", "Que eres mi luz en los días grises", "Que eres mi persona para todo", "Que eres quien mejor me entiende", "Que eres quien más me hace reír", "Que eres quien me conoce sin máscaras", "Que eres quien me hace crecer", "Que eres mi todo", "Nuestra historia de amor", "Nuestra complicidad", "Nuestra confianza mutua", "Nuestra comunicación", "Nuestra manera de apoyarnos", "Nuestras metas en común", "El olor de tu perfume cuando nos abrazamos.", "El día en que ya no haya distancia", "Nuestro corazón ♡", "Las promesas que nos hemos hecho", "Los retos que hemos superado", "Las veces que elegimos seguir", "Todo lo que hemos aprendido", "Cómo crecemos juntos", "Nuestra paciencia mutua", "Nuestro lenguaje privado", "Nuestra forma única de querernos", "Nuestra amistad dentro del amor", "Que incluso en lo sencillo hay magia", "Que cada día contigo es una razón más para amarte"];
+// Los lugares que aún no tengan frase muestran su número.
+const frases = Array.from({length:365},(_,i)=>misFrases[i] || String(i+1));
+
+const $=id=>document.getElementById(id);
+const zona=$('zona'),frasco=$('frasco'),mano=$('mano'),velo=$('velo'),caja=$('frase'),txt=caja.firstElementChild;
+let vistos=[],ultimo=-1,ocupado=false;
+try{const v=JSON.parse(localStorage.getItem('vistos'));if(Array.isArray(v))vistos=v}catch(e){}
+// Al azar y sin repetir hasta que hayan salido los 365.
+function sacar(){
+  if(vistos.length>=365)vistos=[];
+  const libres=frases.map((_,i)=>i).filter(i=>!vistos.includes(i)&&i!==ultimo);
+  ultimo=libres[Math.floor(Math.random()*libres.length)];
+  vistos.push(ultimo);
+  try{localStorage.setItem('vistos',JSON.stringify(vistos))}catch(e){}
+  return ultimo;
+}
+
+// Papelitos enrollados dentro del frasco
+const R=Math.random,cols=['#f6ead3','#f8c9d4','#fbdcb6','#e4d2f1','#d3e8da','#fbe9a8'];
+let rollos='',n=0;
+for(let y=386;y>196;y-=10.5){
+  for(let x=104+R()*10;x<300;x+=33+R()*9){
+    const col=cols[n++%cols.length],rot=R()*70-35+(R()<.15?60:0),flip=R()<.5?-1:1;
+    rollos+=`<g transform="translate(${x.toFixed(1)} ${(y+R()*5).toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${flip} 1)"><rect x="-20" y="-6.5" width="40" height="13" rx="6.5" fill="${col}" stroke="#00000030" stroke-width=".8"/><rect x="-17" y="-5" width="30" height="3" rx="1.5" fill="#fff" opacity=".5"/><ellipse cx="17" cy="0" rx="3.4" ry="6.2" fill="#000" opacity=".16"/><ellipse cx="17" cy="0" rx="1.5" ry="3" fill="none" stroke="#00000040" stroke-width=".7"/><rect x="-4" y="-7" width="5" height="14" fill="#c2334f"/></g>`;
+  }
+}
+$('rollos').innerHTML=rollos;
+for(let i=0;i<16;i++){const b=document.createElement('i');b.style.setProperty('--c',['#ff5d6c','#ffd27a','#6fe0a0','#7cc4ff'][i%4]);$('luces').append(b)}
+
+// Achica la letra hasta que la frase quepa; si es larguísima, se puede deslizar.
+function ajustar(){
+  let t=txt.textContent.length<5?110:56;
+  caja.style.fontSize=t+'px';
+  while(t>18&&(caja.scrollHeight>caja.clientHeight+1||caja.scrollWidth>caja.clientWidth+1))caja.style.fontSize=(t-=2)+'px';
+  caja.scrollTop=0;
+}
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+frasco.onclick=async()=>{
+  if(ocupado)return;ocupado=true;
+  frasco.animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(0)'}],450);
+  zona.classList.add('abierto');await espera(400);
+  const h=zona.clientHeight;
+  mano.animate([
+    {opacity:1,transform:`translateY(${-h}px)`},
+    {opacity:1,transform:`translateY(${h*.3}px)`,offset:.45},
+    {opacity:1,transform:`translateY(${h*.34}px)`,offset:.58},
+    {opacity:1,transform:`translateY(${-h*.35}px)`}
+  ],{duration:1700,easing:'ease-in-out'});
+  await espera(900);$('sacado').setAttribute('opacity',1);
+  await espera(800);$('sacado').setAttribute('opacity',0);
+  txt.textContent=frases[sacar()];
+  $('num').textContent=`Papelito ${vistos.length} de 365`;
+  velo.hidden=false;ajustar();$('cerrar').focus();
+};
+function cerrar(){velo.hidden=true;zona.classList.remove('abierto');ocupado=false;frasco.focus()}
+$('cerrar').onclick=cerrar;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!velo.hidden)cerrar()});
+
+const c=$('nieve'),g=c.getContext('2d');
+const copos=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5}));
+function medir(){c.width=innerWidth;c.height=innerHeight;if(!velo.hidden)ajustar()}
+addEventListener('resize',medir);medir();
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function nevar(){
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='#fffa';
+  for(const p of copos){p.y=(p.y+p.r*.0004)%1;g.beginPath();g.arc(p.x*c.width,p.y*c.height,p.r,0,7);g.fill()}
+  if(!quieto)requestAnimationFrame(nevar);
+})();
+setTimeout(()=>$('carga').classList.add('fin'),2800);
+</script>
+</body>
+</html>
