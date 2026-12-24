@@ -58,6 +58,9 @@ main{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-e
  .papel{padding:18px 16px 14px;gap:12px}
 }
 @media(max-height:560px){h1{font-size:1.7rem;padding-top:12px}.pista{display:none}.zona{height:min(54vh,390px)}}
+#sonido{position:fixed;top:calc(env(safe-area-inset-top,0px) + 44px);right:12px;z-index:6;width:46px;height:46px;border-radius:50%;border:2px solid #ffd27a88;background:#10233fcc;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;box-shadow:0 0 14px #ffd27a44}
+#sonido[hidden]{display:none}
+#sonido:focus-visible{outline:3px dashed var(--oro)}
 @media(prefers-reduced-motion:reduce){.pista,.luces i,#carga svg{animation:none}}
 </style>
 </head>
@@ -130,10 +133,16 @@ main{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-e
     <button id="cerrar">Guardar papelito</button>
   </div>
 </div>
+<audio id="musica" loop preload="auto"></audio>
+<button id="sonido" aria-label="Activar música" aria-pressed="false" hidden>🔇</button>
 <script>
 // 🖼️ TU GIF: pega aquí la imagen como data URI ("data:image/gif;base64,...") o pásamela y la incrusto.
 const GIF_SRC = "chiki.gif";
 if(GIF_SRC){const im=document.getElementById('gif'),mc=document.getElementById('mascota');im.src=GIF_SRC;im.hidden=false;mc.classList.remove('vacia');mc.querySelector('span').remove()}
+
+// 🎵 TU MÚSICA: pega aquí el mp3 como data URI ("data:audio/mpeg;base64,...") o pásamelo y lo incrusto.
+// Mientras esté vacío, el botón de música no aparece.
+const MUSICA_SRC = "Santa.mp3.mp3";
 
 // ✏️ CAMBIA AQUÍ TUS FRASES: una por línea, entre comillas y separadas por comas.
 // Ejemplo: const misFrases = ["Tu sonrisa", "La forma en que me miras"];
@@ -207,6 +216,23 @@ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!quieto)requestAnimationFrame(nevar);
 })();
 setTimeout(()=>$('carga').classList.add('fin'),2800);
+
+// Música de fondo (arranca con el primer toque; el botón 🔊/🔇 la pausa o la reanuda)
+if(MUSICA_SRC){
+  const musica=$('musica'),btn=$('sonido');
+  musica.src=MUSICA_SRC;musica.volume=.4;btn.hidden=false;
+  let suena=false;
+  const poner=on=>{
+    suena=on;
+    if(on)musica.play().catch(()=>{});else musica.pause();
+    btn.textContent=on?'🔊':'🔇';btn.setAttribute('aria-pressed',on);
+    btn.setAttribute('aria-label',on?'Silenciar música':'Activar música');
+  };
+  const primerToque=e=>{if(e.target.closest('#sonido'))return;poner(true);removeEventListener('pointerdown',primerToque)};
+  addEventListener('pointerdown',primerToque);
+  btn.onclick=()=>{removeEventListener('pointerdown',primerToque);poner(!suena)};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)musica.pause();else if(suena)musica.play().catch(()=>{})});
+}
 </script>
 </body>
 </html>
